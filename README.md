@@ -83,7 +83,7 @@ flowchart LR
 
 ## 🧭 Patient journey
 
-1. 💬 The patient writes in any style: Egyptian Arabic, Franco-Arabic, English or with typos. Voice notes, images and stickers are detected, and the patient is asked to write the request.
+1. 💬 The patient writes to the clinic on WhatsApp or the website chat, in Arabic or English.
 2. 🧠 The agent understands the intent: services, booking, change, cancel, complaint, feedback or a medical question.
 3. 📋 For a booking it matches the service, checks the patient file by phone, blocks a second active booking, checks the slot and asks for confirmation.
 4. ✅ The booking is saved as *pending* and the patient profile is created if needed.
@@ -96,7 +96,7 @@ flowchart LR
 
 | Section | Trigger | What it does |
 | --- | --- | --- |
-| 🤖 Booking agent (Sheets) | WhatsApp message or website Webhook | AI agent with tools: `get service1`, `check_phone1`, `open new file1`, `check_patient_booking`, `check1`, `create1`, `ubdate_booking1`, `log_booking_update`, `feedback1` |
+| 🤖 Booking agent (Sheets) | WhatsApp message or website Webhook | AI agent with tools: `get service1`, `checkـphone1`, `open new file1`, `check_patient_booking`, `check1`, `create1`, `ubdate_booking1`, `log_booking_update`, `feedback1` |
 | 🤖 Booking agent (Dashboard) | WhatsApp message or website Webhook | Same agent with HTTP tools to the dashboard API |
 | ⏰ Reminder 24 h | Every 30 min | Finds tomorrow's bookings at this time and sends a WhatsApp reminder |
 | ⏰ Reminder 2 h | Every 30 min | Finds today's bookings two hours from now and sends a reminder |
@@ -142,7 +142,7 @@ R5-S1-Team-1/
 2. In n8n, **Import from File** → `workflows/chatbot_clinic.json`.
 3. Replace `YOUR_GOOGLE_SHEET_ID` in the Google Sheets nodes, `clinic-admin@example.com` in the Gmail node, and `YOUR_MOCKAPI_ID` in the Dashboard-track HTTP nodes.
 4. Add credentials: OpenRouter, Google Sheets, Google Sheets Trigger, Gmail, Evolution API.
-5. In the system prompt, replace `YOUR-N8N-DOMAIN` with your n8n URL so the complaint form link works.
+5. In the system prompt, set the complaint form link to your n8n form's production URL.
 6. Point the Evolution API webhook to the WhatsApp trigger's production URL, and the website chat to `POST /webhook/clinic-chat` with `{"message": "...", "sessionId": "..."}`.
 7. Activate the workflow and send a test message.
 
@@ -157,7 +157,7 @@ python tests/stress_test_agent.py --url http://localhost:5678/webhook/clinic-cha
 
 | Mode | What it checks |
 | --- | --- |
-| **functional** | ~40 conversations with messy, tricky and adversarial messages: slang, Franco-Arabic, typos, two requests in one, medical questions, prompt injection, privacy, voice notes |
+| **functional** | ~40 conversations covering booking, services, changes, cancellations, complaints, feedback and medical questions |
 | **load** | Many conversations at once; reports median and p95 response time and errors |
 | **burst** | Several messages from the same patient at the same moment |
 
