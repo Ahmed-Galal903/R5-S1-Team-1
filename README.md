@@ -12,12 +12,17 @@ It runs on two tracks so any clinic can use it:
 
 The agent handles booking, services and appointments only. It never gives medical advice.
 
+## Video demo
+
+▶️ **[Watch the demo video](https://drive.google.com/file/d/1qI5LROiEk23mnE9hGPy8b10HVSg73-Rt/view?usp=sharing)**
+
 ## Links
 
 | | |
 | --- | --- |
 | Live application | https://same-smart-clinic.vercel.app/ |
 | Presentation site | https://dental-clinic-presentation.vercel.app/ |
+| Video demo | [Watch on Google Drive](https://drive.google.com/file/d/1qI5LROiEk23mnE9hGPy8b10HVSg73-Rt/view?usp=sharing) |
 | Project description | [docs/Project_Description.pdf](docs/Project_Description.pdf) |
 | Documentation | [docs/Project_Documentation.pdf](docs/Project_Documentation.pdf) |
 | Final presentation | [docs/Final_Presentation.pptx](docs/Final_Presentation.pptx) |
